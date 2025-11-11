@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistema Fernando Bolet — Sistema de Gestión Académica</title>
+  <meta name="description" content="Sistema en línea multiusuarios gratuito que combina LMS y gestor de procesos académicos. Niveles: Inicial, Primaria y Secundaria. Incluye pagos, reportes, mensajería y automatización administrativa." />
+  <style>
+    :root{
+      --negro:#0b0b0b; --gris:#222; --blanco:#ffffff; --naranja:#f97316; --naranja-osc:#d64e00;
+      --borde:#e5e5e5; --muted:#4b5563; --ok:#16a34a; --warn:#eab308; --error:#dc2626;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--blanco);color:var(--negro);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial}
+    a{color:var(--naranja-osc);text-decoration:none}
+    header{position:sticky;top:0;z-index:10;background:var(--blanco);border-bottom:1px solid var(--borde)}
+    .wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 30% 30%, var(--naranja) 0%, var(--naranja-osc) 60%, var(--negro) 100%);border:2px solid var(--negro)}
+    .brand h1{font-size:18px;margin:0;font-weight:700;color:var(--negro)}
+    .menu{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .btn{padding:9px 14px;border:1px solid var(--gris);border-radius:10px;background:var(--blanco);color:var(--negro);font-weight:600;cursor:pointer}
+    .btn.primary{background:var(--naranja);color:var(--blanco);border-color:var(--naranja-osc)}
+    .btn.ghost{background:transparent;color:var(--negro)}
+    .hero{padding:40px 0 20px;display:grid;grid-template-columns:1.2fr 0.8fr;gap:22px;align-items:center}
+    .hero h2{font-size:34px;margin:0 0 10px;color:var(--negro)}
+    .hero p{color:var(--muted);margin:0 0 16px}
+    .kpis{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}
+    .kpi{padding:10px 12px;border:1px solid var(--borde);border-radius:10px;background:#fff}
+    .section{padding:24px 0}
+    h3{margin:0 0 10px;font-size:22px;color:var(--negro)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .card{padding:16px;border:1px solid var(--borde);border-radius:14px;background:#fff;min-height:160px}
+    .card h4{margin:0 0 8px;font-size:18px;color:var(--negro)}
+    .muted{color:var(--muted)}
+    .level-badge{display:inline-block;margin-top:6px;padding:4px 8px;border-radius:999px;border:1px solid var(--gris);background:#fff;font-size:12px}
+    .flex{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .table{width:100%;border-collapse:collapse;margin-top:8px}
+    .table th,.table td{border-bottom:1px solid var(--borde);padding:8px;text-align:left;font-size:14px}
+    .pill{display:inline-block;padding:4px 8px;border-radius:999px;font-size:12px}
+    .pill.ok{background:var(--ok); color:#fff}
+    .pill.pending{background:var(--warn); color:#000}
+    .pill.alert{background:var(--error); color:#fff}
+    footer{padding:22px 0;color:#444;border-top:1px solid var(--borde);margin-top:24px}
+    .tag{display:inline-block;padding:4px 8px;border:1px dashed var(--gris);border-radius:8px;margin-right:6px;font-size:12px}
+    .note{font-size:13px;color:#555}
+    .feature-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+    .feature{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--borde);border-radius:12px;padding:10px;background:#fff}
+    .icon{width:22px;height:22px;border-radius:6px;background:var(--naranja);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .actions{margin-top:10px}
+    .actions .btn{margin-right:8px}
+    .warning{border-left:4px solid var(--naranja);padding:10px;background:#fff8f1;color:#7a3e1d;border:1px solid #ffd8b2;border-radius:8px}
+    @media (max-width:1024px){ .grid{grid-template-columns:1fr 1fr} .grid-2{grid-template-columns:1fr} }
+    @media (max-width:640px){ .hero{grid-template-columns:1fr} .grid{grid-template-columns:1fr} .feature-list{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <!-- Reemplaza este div por la imagen oficial del logo (PNG/SVG del colegio) -->
+        <div class="logo" aria-hidden="true" title="U. E. Colegio Fernando Bolet"></div>
+        <h1>Sistema Fernando Bolet</h1>
+      </div>
+      <nav class="menu" aria-label="Principal">
+        <a href="#beneficios" class="btn ghost">Beneficios</a>
+        <a href="#niveles" class="btn ghost">Niveles</a>
+        <a href="#lms" class="btn ghost">LMS</a>
+        <a href="#procesos" class="btn ghost">Procesos</a>
+        <a href="#pagos" class="btn ghost">Pagos</a>
+        <a href="#reportes" class="btn ghost">Reportes</a>
+        <a href="#mensajeria" class="btn ghost">Mensajería</a>
+        <button class="btn" id="openLogin">Iniciar sesión</button>
+        <button class="btn primary" id="openRegister">Crear cuenta</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="inicio">
+      <div>
+        <h2>Sistema de Gestión Académica en línea, multiusuarios y gratuito</h2>
+        <p>Combina LMS (cursos, contenidos, evaluaciones) con procesos académicos y administrativos (inscripción, horarios, calificaciones, asistencias, pagos y reportes) para Inicial, Primaria y Secundaria.</p>
+        <div class="flex">
+          <span class="tag">Naranja</span>
+          <span class="tag">Blanco</span>
+          <span class="tag">Negro</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><strong>Usuarios:</strong> Admin, Docente, Estudiante, Familia</div>
+          <div class="kpi"><strong>Niveles:</strong> Inicial, Primaria, Secundaria</div>
+          <div class="kpi"><strong>Disponibilidad:</strong> 24/7</div>
+        </div>
+      </div>
+      <div class="card">
+        <h4>Acceso rápido</h4>
+        <p class="muted">Explora el sistema: registro, inscripción y gestión de cursos.</p>
+        <div class="flex actions">
+          <button class="btn primary" id="openRegister2">Registro</button>
+          <button class="btn" id="openLogin2">Login</button>
+        </div>
+        <p class="note">Prototipo HTML con identidad del colegio. Conéctalo a Moodle/Google Classroom y un backend (Firebase/Node) para hacerlo funcional.</p>
+      </div>
+    </section>
+
+    <section id="beneficios" class="section">
+      <h3>Beneficios y ventajas</h3>
+      <div class="feature-list">
+        <div class="feature"><div class="icon">✓</div><div><strong>Control:</strong> Mayor control de procesos académicos y administrativos.</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Acceso 24/7:</strong> Información disponible en cualquier lugar y hora.</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Estandarización:</strong> Datos confiables para coordinaciones y departamentos.</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Inscripción web:</strong> Automatización del proceso y planilla automática.</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Nóminas:</strong> Generación de nóminas escolares y matrícula general.</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Documentos:</strong> Impresión de nóminas de representantes y control documental.</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Calificaciones:</strong> Carga por docentes o coordinación en cualquier momento.</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Boletines:</strong> Resúmenes por lapso y boletines generados automáticamente.</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Constancias:</strong> Impresión de constancias de estudio en línea.</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Calendarios:</strong> Optimización de actividades escolares con eventos.</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Familias:</strong> Acceso a calificaciones acumulativas y boletines.</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Pagos:</strong> Registro y control de mensualidades, constancias y solvencias.</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Ingresos:</strong> Consulta por día o rango de fechas.</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Solvencia:</strong> Reportes de estudiantes solventes e insolventes.</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Tarjeta de pago:</strong> Control de pago en línea, actualizado al generar cada pago.</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Histórico:</strong> Historial de pagos por estudiante.</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Respaldo:</strong> Copias de seguridad diarias.</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Seguridad:</strong> Manejo seguro de datos y credenciales.</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Permisos:</strong> Sesiones y permisos por usuario y rol.</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Ranking:</strong> Índice académico y posición (media general).</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Archivos:</strong> Subida de planillas, guías y material PDF/Word/Excel/PPT/PNG/JPG.</div></div>
+        <div class="feature"><div class="icon">✓</div><div><strong>Mensajería:</strong> Envío y recepción de mensajes internos.</div></div>
+      </div>
+    </section>
+
+    <section id="niveles" class="section">
+      <h3>Niveles educativos: Inicial, Primaria y Secundaria</h3>
+      <div class="grid">
+        <article class="card">
+          <h4>Inicial</h4>
+          <p class="muted">Ambientes lúdicos, seguimiento psicopedagógico y comunicación con familias.</p>
+          <span class="level-badge">3–6 años</span>
+        </article>
+        <article class="card">
+          <h4>Primaria</h4>
+          <p class="muted">Planificación por áreas, tareas y rúbricas, asistencia y reportes.</p>
+          <span class="level-badge">1.º–6.º grado</span>
+        </article>
+        <article class="card">
+          <h4>Secundaria</h4>
+          <p class="muted">Asignaturas, evaluaciones por competencias, horarios y control de calificaciones.</p>
+          <span class="level-badge">1.º–5.º año</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="lms" class="section">
+      <h3>Gestión tipo LMS: cursos, contenidos y evaluaciones</h3>
+      <div class="grid">
+        <div class="card">
+          <h4>Catálogo de cursos</h4>
+          <p class="muted">Cursos por nivel y área con módulos, archivos, enlaces y lecciones.</p>
+          <div class="actions">
+            <button class="btn">Ver catálogo</button>
+            <button class="btn">Crear curso</button>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Evaluaciones</h4>
+          <p class="muted">Cuestionarios, tareas con rúbricas, entregas y retroalimentación.</p>
+          <div class="actions">
+            <button class="btn">Configurar evaluación</button>
+            <button class="btn">Cargar calificaciones</button>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Material de apoyo</h4>
+          <p class="muted">Sube PDF, Word, Excel, PPT, PNG y JPG por sección.</p>
+          <div class="actions">
+            <button class="btn">Subir archivos</button>
+            <button class="btn">Descargar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="procesos" class="section">
+      <h3>Gestor de procesos académicos</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Inscripción y matrículas</h4>
+          <p class="muted">Automatiza la inscripción vía web, genera planillas y matrícula general.</p>
+          <table class="table" aria-label="Procesos académicos">
+            <thead>
+              <tr><th>Proceso</th><th>Estado</th><th>Acción</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Inscripción</td><td><span class="pill ok">Activo</span></td><td><button class="btn">Abrir</button></td></tr>
+              <tr><td>Matrícula</td><td><span class="pill ok">Activo</span></td><td><button class="btn">Generar</button></td></tr>
+              <tr><td>Nóminas escolares</td><td><span class="pill pending">Pendiente</span></td><td><button class="btn">Generar</button></td></tr>
+              <tr><td>Documentos</td><td><span class="pill ok">Activo</span></td><td><button class="btn">Imprimir</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h4>Calificaciones y boletines</h4>
+          <p class="muted">Carga por docentes o coordinación, resúmenes y boletines por lapso.</p>
+          <div class="actions">
+            <button class="btn">Cargar calificaciones</button>
+            <button class="btn">Generar boletines</button>
+            <button class="btn">Resumen de lapso</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card">
+          <h4>Constancias y certificaciones</h4>
+          <p class="muted">Emisión de constancias de estudio en línea, con verificación.</p>
+          <div class="actions">
+            <button class="btn">Imprimir constancia</button>
+            <button class="btn">Verificar</button>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Calendarios y eventos</h4>
+          <p class="muted">Planificación y optimización de actividades escolares.</p>
+          <div class="actions">
+            <button class="btn">Agregar evento</button>
+            <button class="btn">Ver calendario</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h4>Seguridad, permisos y respaldo</h4>
+        <p class="muted">Sesiones por usuario, permisos por rol y copias de seguridad diarias.</p>
+        <div class="actions">
+          <button class="btn">Configurar roles</button>
+          <button class="btn">Ver auditoría</button>
+          <button class="btn">Respaldo</button>
+        </div>
+        <div class="warning" role="note">
+          Usa contraseñas fuertes, autenticación de dos factores y reglas de acceso por colección.
+        </div>
+      </div>
+    </section>
+
+    <section id="pagos" class="section">
+      <h3>Gestión de pagos y solvencias</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Registro de mensualidades</h4>
+          <p class="muted">Tarjeta de control de pago actualizada al momento de cada transacción.</p>
+          <div class="actions">
+            <button class="btn">Registrar pago</button>
+            <button class="btn">Ver tarjeta</button>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Ingresos y reportes</h4>
+          <p class="muted">Consulta de ingresos diarios o por rango de fechas; solvencias e insolventes.</p>
+          <div class="actions">
+            <button class="btn">Ingresos por fecha</button>
+            <button class="btn">Reporte de solvencia</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h4>Histórico de pagos por estudiante</h4>
+        <table class="table" aria-label="Histórico de pagos">
+          <thead>
+            <tr><th>Fecha</th><th>Concepto</th><th>Monto</th><th>Estado</th><th>Acción</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2025-09-05</td><td>Mensualidad septiembre</td><td>Bs 250</td><td><span class="pill ok">Pagado</span></td><td><button class="btn">Ver recibo</button></td></tr>
+            <tr><td>2025-10-05</td><td>Mensualidad octubre</td><td>Bs 250</td><td><span class="pill alert">Pendiente</span></td><td><button class="btn">Pagar</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="reportes" class="section">
+      <h3>Reportes académicos y ranking</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Ranking académico (media general)</h4>
+          <p class="muted">Posición según promedio acumulado por sección y nivel.</p>
+          <div class="actions">
+            <button class="btn">Ver ranking</button>
+            <button class="btn">Exportar</button>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Nóminas y matrículas</h4>
+          <p class="muted">Generación e impresión de nóminas y matrícula general por periodo.</p>
+          <div class="actions">
+            <button class="btn">Generar nómina</button>
+            <button class="btn">Imprimir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mensajeria" class="section">
+      <h3>Mensajería interna</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Bandeja de mensajes</h4>
+          <p class="muted">Comunicación entre estudiantes, docentes y coordinación.</p>
+          <div class="actions">
+            <button class="btn">Redactar</button>
+            <button class="btn">Ver bandeja</button>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Tablón de anuncios</h4>
+          <p class="muted">Avisos institucionales por curso, nivel o toda la comunidad.</p>
+          <div class="actions">
+            <button class="btn">Publicar aviso</button>
+            <button class="btn">Ver anuncios</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>Demo de inicio de sesión y registro</h3>
+      <div class="flex">
+        <button class="btn" id="openLogin3">Iniciar sesión</button>
+        <button class="btn primary" id="openRegister3">Crear cuenta</button>
+      </div>
+      <p class="note">Formularios de demostración. Para que funcionen, conecta un backend (API) o una plataforma LMS y base de datos.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© Sistema Fernando Bolet. Identidad: naranja, blanco y negro. Integrable con plataformas LMS y servicios en la nube.</p>
+    </div>
+  </footer>
+
+  <!-- Modal: Login -->
+  <div class="modal" id="loginModal" aria-hidden="true" role="dialog" aria-label="Iniciar sesión">
+    <div class="box">
+      <h4>Iniciar sesión</h4>
+      <form onsubmit="event.preventDefault(); alert('Inicio de sesión (demo)');">
+        <div class="field">
+          <label for="rol">Rol</label>
+          <select id="rol" required>
+            <option value="">Selecciona rol</option>
+            <option>Administrador</option>
+            <option>Docente</option>
+            <option>Estudiante</option>
+            <option>Familia</option>
+          </select>
+        </div>
+        <div class="split">
+          <div class="field">
+            <label for="usuario">Usuario</label>
+            <input id="usuario" type="text" placeholder="tu.usuario" required />
+          </div>
+          <div class="field">
+            <label for="clave">Clave</label>
+            <input id="clave" type="password" placeholder="••••••••" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="nivel">Nivel educativo</label>
+          <select id="nivel" required>
+            <option value="">Selecciona nivel</option>
+            <option>Inicial</option>
+            <option>Primaria</option>
+            <option>Secundaria</option>
+          </select>
+        </div>
+        <div class="flex">
+          <button class="btn primary" type="submit">Entrar</button>
+          <button class="btn" type="button" id="closeLogin">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Registro -->
+  <div class="modal" id="registerModal" aria-hidden="true" role="dialog" aria-label="Crear cuenta">
+    <div class="box">
+      <h4>Crear cuenta</h4>
+      <form onsubmit="event.preventDefault(); alert('Registro (demo)');">
+        <div class="split">
+          <div class="field">
+            <label for="nombres">Nombres</label>
+            <input id="nombres" type="text" placeholder="Tu nombre" required />
+          </div>
+          <div class="field">
+            <label for="apellidos">Apellidos</label>
+            <input id="apellidos" type="text" placeholder="Tu apellido" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="correo">Correo</label>
+          <input id="correo" type="email" placeholder="tucorreo@ejemplo.com" required />
+        </div>
+        <div class="split">
+          <div class="field">
+            <label for="nuevoUsuario">Usuario</label>
+            <input id="nuevoUsuario" type="text" required />
+          </div>
+          <div class="field">
+            <label for="nuevaClave">Clave</label>
+            <input id="nuevaClave" type="password" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="rolRegistro">Rol</label>
+          <select id="rolRegistro" required>
+            <option value="">Selecciona rol</option>
+            <option>Administrador</option>
+            <option>Docente</option>
+            <option>Estudiante</option>
+            <option>Familia</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="nivelRegistro">Nivel educativo</label>
+          <select id="nivelRegistro" required>
+            <option value="">Selecciona nivel</option>
+            <option>Inicial</option>
+            <option>Primaria</option>
+            <option>Secundaria</option>
+          </select>
+        </div>
+        <div class="flex">
+          <button class="btn primary" type="submit">Crear</button>
+          <button class="btn" type="button" id="closeRegister">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const loginModal = document.getElementById('loginModal');
+    const registerModal = document.getElementById('registerModal');
+
+    const openLoginBtns = [ 'openLogin','openLogin2','openLogin3' ].map(id => document.getElementById(id));
+    const openRegisterBtns = [ 'openRegister','openRegister2','openRegister3' ].map(id => document.getElementById(id));
+    const closeLogin = document.getElementById('closeLogin');
+    const closeRegister = document.getElementById('closeRegister');
+
+    openLoginBtns.forEach(btn => btn && btn.addEventListener('click', () => {
+      loginModal.style.display = 'flex'; loginModal.setAttribute('aria-hidden','false');
+    }));
+    openRegisterBtns.forEach(btn => btn && btn.addEventListener('click', () => {
+      registerModal.style.display = 'flex'; registerModal.setAttribute('aria-hidden','false');
+    }));
+    closeLogin.addEventListener('click', () => {
+      loginModal.style.display = 'none'; loginModal.setAttribute('aria-hidden','true');
+    });
+    closeRegister.addEventListener('click', () => {
+      registerModal.style.display = 'none'; registerModal.setAttribute('aria-hidden','true');
+    });
+    [loginModal, registerModal].forEach(modal => {
+      modal.addEventListener('click', (e) => { if(e.target === modal){ modal.style.display='none'; modal.setAttribute('aria-hidden','true'); } });
+    });
+
+    // Ejemplo: conectar acciones a rutas reales (reemplazar con tu backend)
+    const route = (path) => alert('Ruta (demo): ' + path);
+    document.querySelectorAll('button').forEach(b=>{
+      if(b.textContent.includes('Generar boletines')) b.onclick=()=>route('/boletines/generar');
+      if(b.textContent.includes('Resumen de lapso')) b.onclick=()=>route('/calificaciones/resumen');
+      if(b.textContent.includes('Registrar pago')) b.onclick=()=>route('/pagos/registrar');
+      if(b.textContent.includes('Reporte de solvencia')) b.onclick=()=>route('/pagos/solvencia');
+      if(b.textContent.includes('Ingresos por fecha')) b.onclick=()=>route('/pagos/ingresos');
+      if(b.textContent.includes('Ver ranking')) b.onclick=()=>route('/ranking');
+      if(b.textContent.includes('Generar nómina')) b.onclick=()=>route('/nominas/generar');
+      if(b.textContent.includes('Imprimir constancia')) b.onclick=()=>route('/constancias/imprimir');
+      if(b.textContent.includes('Configurar roles')) b.onclick=()=>route('/seguridad/roles');
+      if(b.textContent.includes('Respaldo')) b.onclick=()=>route('/seguridad/respaldo');
+      if(b.textContent.includes('Subir archivos')) b.onclick=()=>route('/archivos/subir');
+      if(b.textContent.includes('Redactar')) b.onclick=()=>route('/mensajes/redactar');
+      if(b.textContent.includes('Publicar aviso')) b.onclick=()=>route('/anuncios/publicar');
+    });
+  </script>
+</body>
+</html>
